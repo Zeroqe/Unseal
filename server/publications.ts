@@ -1,7 +1,7 @@
 import { sceneDefaults } from "../src/shared/scene.ts";
 import type { Client } from "@neondatabase/serverless";
 import { externalUrl } from "../src/shared/validation/links.ts";
-import defaults from "../src/data/gift.json" with { type: "json" };
+import defaults from "../src/data/gift.json";
 
 export class Failure extends Error {
 	status: number;
