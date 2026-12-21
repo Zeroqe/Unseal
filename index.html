@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en" data-theme="romantic">
+
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,101 +11,173 @@
 	<meta property="og:type" content="website">
 	<title>{{meta.title}}</title>
 	<link rel="icon" href="/src/logo/unseal.svg">
-	<link rel="preload" href="/src/font/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="/src/font/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2"
+		crossorigin>
 	<link rel="preload" href="/src/font/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 	<script type="module" src="/src/js/script.js"></script>
+	<style>
+		/* Only the homepage includes this head. Other players reuse the body. */
+		body { --landing-action: flex; }
+		body > main > .gift {
+			min-height: calc(100svh - 4.5rem - env(safe-area-inset-bottom));
+		}
+		body > main > .result .card--result {
+			max-width: max(16rem, calc((100svh - 15rem) / 1.4));
+		}
+		.landing-action {
+			justify-content: center;
+			padding: .25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+		}
+		.landing-action a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: .75rem;
+			min-height: 3rem;
+			padding: 0 1.75rem;
+			border-radius: 2rem;
+			background: var(--color-accent);
+			color: var(--color-on-accent);
+			box-shadow: var(--shadow-control);
+			font-size: .9375rem;
+			font-weight: 600;
+			text-decoration: none;
+		}
+		.landing-action a:focus-visible {
+			outline: 2px solid var(--color-focus);
+			outline-offset: .25rem;
+		}
+		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+			.landing-action a { transition: transform var(--duration-ui) var(--ease-ui); }
+			.landing-action a:hover { transform: translateY(-.125rem); }
+		}
+	</style>
 </head>
+
 <body>
 	<header class="masthead">
 		<span class="masthead__brand">{{ui.brand}}</span>
 		<button class="masthead__sound" type="button" aria-label="{{ui.soundToggle}}" aria-pressed="true" data-sound>
-			<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-				<path d="M3 9h4l5-4v14l-5-4H3z"/>
-				<path class="masthead__waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
-				<path class="masthead__mute" d="m16 10 5 5m0-5-5 5"/>
+			<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+				stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M3 9h4l5-4v14l-5-4H3z" />
+				<path class="masthead__waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+				<path class="masthead__mute" d="m16 10 5 5m0-5-5 5" />
 			</svg>
 		</button>
 	</header>
 	<div class="announcement" role="status" aria-live="polite"></div>
 	<main>
-	<section class="gift" data-letter>
-		<div class="gift__intro">
-			<h1 class="gift__title">{{content.title}}</h1>
-			<p class="gift__subtitle">{{content.subtitle}}</p>
-		</div>
-		<div class="envelope">
-			<div class="envelope__back"></div>
-			<div class="envelope__lining"></div>
-			<div class="envelope__stack" aria-hidden="true"></div>
-			<div class="envelope__fold envelope__fold--left"></div>
-			<div class="envelope__fold envelope__fold--right"></div>
-			<div class="envelope__front"></div>
-			<svg class="envelope__ornament" viewBox="0 0 540 342" aria-hidden="true">
-				<defs>
-					<linearGradient id="foil" x2="1" y2=".3">
-						<stop stop-color="var(--gold-dark)"/><stop offset=".45" stop-color="var(--gold-light)"/><stop offset="1" stop-color="var(--gold-base)"/>
-					</linearGradient>
-					<g id="sprig" fill="url(#foil)">
-						<path d="M0 0Q35 1 72-31M25-5Q44-8 54-3M42-11Q53-20 54-34" stroke="url(#foil)" fill="none"/>
-						<path d="M12-1Q24-4 30-17Q19-14 12-1M23-4Q36 4 43 2Q35-5 23-4M33-7Q44-12 44-25Q36-20 33-7M41-6Q54 1 64-4Q52-10 41-6M51-18Q57-29 54-39Q47-30 51-18M55-19Q69-16 79-24Q64-24 55-19M66-26Q79-29 86-42Q73-39 66-26"/>
-						<circle cx="69" cy="-10" r="2"/><circle cx="33" cy="-24" r="1.6"/>
-					</g>
-				</defs>
-				<g transform="translate(270 297)">
-					<use href="#sprig" x="10"/><use href="#sprig" x="10" transform="scale(-1 1)"/>
-					<path fill="url(#foil)" d="M0-9Q1-2 6 0Q1 2 0 9Q-1 2-6 0Q-1-2 0-9"/>
-				</g>
-			</svg>
-			<div class="envelope__flap">
-				<div class="envelope__outside"><span class="envelope__glint"></span></div>
-				<div class="envelope__inside"></div>
+		<section class="gift" data-letter>
+			<div class="gift__intro">
+				<h1 class="gift__title">{{content.title}}</h1>
+				<p class="gift__subtitle">{{content.subtitle}}</p>
 			</div>
-			<button class="seal" type="button" aria-label="{{aria.openEnvelope}}" title="{{content.openLabel}}">
-				<svg viewBox="0 0 120 120" aria-hidden="true">
+			<div class="envelope">
+				<div class="envelope__back"></div>
+				<div class="envelope__lining"></div>
+				<div class="envelope__stack" aria-hidden="true"></div>
+				<div class="envelope__fold envelope__fold--left"></div>
+				<div class="envelope__fold envelope__fold--right"></div>
+				<div class="envelope__front"></div>
+				<svg class="envelope__ornament" viewBox="0 0 540 342" aria-hidden="true">
 					<defs>
-						<linearGradient id="wax" x2=".42" y2="1">
-							<stop stop-color="var(--seal-light)"/><stop offset=".22" stop-color="var(--seal-base)"/>
-							<stop offset=".7" stop-color="var(--seal-dark)"/><stop offset=".94" stop-color="var(--seal-rim)"/><stop offset="1" stop-color="var(--seal-deep)"/>
+						<linearGradient id="foil" x2="1" y2=".3">
+							<stop stop-color="var(--gold-dark)" />
+							<stop offset=".45" stop-color="var(--gold-light)" />
+							<stop offset="1" stop-color="var(--gold-base)" />
 						</linearGradient>
-						<radialGradient id="stamp" cx=".35" cy=".25" r=".8">
-							<stop stop-color="var(--seal-light)"/><stop offset=".8" stop-color="var(--seal-base)"/><stop offset="1" stop-color="var(--seal-dark)"/>
-						</radialGradient>
-						<path id="edge" d="M60 5C73 6 78 3 86 10S101 16 104 26S116 41 114 54S120 72 111 83S106 98 93 104S81 115 67 114S49 119 37 111S20 108 15 94S4 82 6 67S1 52 7 39S11 23 25 16S37 5 48 6Z"/>
-						<path id="heart" d="M60 83C55 77 35 65 35 51C35 37 52 34 60 48C68 34 85 37 85 51C85 65 65 77 60 83Z"/>
-						<g id="impression">
-							<use href="#edge" y="2" fill="var(--seal-deep)"/>
-							<use href="#edge" fill="url(#wax)" stroke="var(--seal-dark)"/>
-							<use href="#edge" transform="translate(3 3) scale(.95)" fill="none" stroke="var(--seal-highlight)" stroke-width="1.6" opacity=".55"/>
-							<circle cx="60" cy="61" r="46" fill="var(--seal-highlight)"/>
-							<circle cx="60" cy="59" r="46" fill="var(--seal-deep)"/>
-							<circle cx="60" cy="60" r="44" fill="url(#stamp)"/>
-							<circle cx="60" cy="60" r="40" fill="none" stroke="var(--seal-emboss-light)" stroke-width="2"/>
-							<circle cx="60" cy="61" r="39" fill="none" stroke="var(--seal-emboss)" stroke-width="2"/>
-							<circle cx="60" cy="60" r="34" fill="none" stroke="var(--seal-highlight)" stroke-dasharray=".4 5.53" stroke-linecap="round" stroke-width="1.6"/>
-							<use href="#heart" y="3" fill="var(--seal-deep)"/>
-							<use href="#heart" y="-1" fill="var(--seal-highlight)"/>
-							<use href="#heart" fill="url(#wax)"/>
-							<path d="M39 52Q43 38 54 46M65 46Q75 36 81 49M17 29Q23 19 34 17M65 10L78 11" stroke="var(--seal-highlight)" stroke-width="2" stroke-linecap="round" fill="none"/>
+						<g id="sprig" fill="url(#foil)">
+							<path d="M0 0Q35 1 72-31M25-5Q44-8 54-3M42-11Q53-20 54-34" stroke="url(#foil)"
+								fill="none" />
+							<path
+								d="M12-1Q24-4 30-17Q19-14 12-1M23-4Q36 4 43 2Q35-5 23-4M33-7Q44-12 44-25Q36-20 33-7M41-6Q54 1 64-4Q52-10 41-6M51-18Q57-29 54-39Q47-30 51-18M55-19Q69-16 79-24Q64-24 55-19M66-26Q79-29 86-42Q73-39 66-26" />
+							<circle cx="69" cy="-10" r="2" />
+							<circle cx="33" cy="-24" r="1.6" />
 						</g>
-						<clipPath id="left"><path d="M60 0V22L55 36L64 52L57 62L63 77L56 98L60 120H0V0Z"/></clipPath>
-						<clipPath id="right"><path d="M60 0V22L55 36L64 52L57 62L63 77L56 98L60 120H120V0Z"/></clipPath>
 					</defs>
-					<g class="seal__fragment seal__fragment--left"><use href="#impression" clip-path="url(#left)"/></g>
-					<g class="seal__fragment seal__fragment--right"><use href="#impression" clip-path="url(#right)" x="-.7"/></g>
-					<path class="seal__crack" d="M60 6V22L55 36L64 52L57 62L63 77L56 98L59 114" fill="none" stroke="var(--seal-crack)" stroke-width="2"/>
+					<g transform="translate(270 297)">
+						<use href="#sprig" x="10" />
+						<use href="#sprig" x="10" transform="scale(-1 1)" />
+						<path fill="url(#foil)" d="M0-9Q1-2 6 0Q1 2 0 9Q-1 2-6 0Q-1-2 0-9" />
+					</g>
 				</svg>
-			</button>
-		</div>
-		<button type="button" class="gift__hint">{{content.openHint}}</button>
-	</section>
-	<section class="gift selection" hidden inert>
-		<div class="gift__intro">
-			<h1 class="gift__title">{{content.selectionTitle}}</h1>
-			<p class="gift__subtitle">{{content.selectionHint}}</p>
-		</div>
-		<div class="deck" role="group" aria-label="{{aria.cardGroup}}"></div>
-		<p class="gift__hint">{{content.selectionWarning}}</p>
-	</section>
+				<div class="envelope__flap">
+					<div class="envelope__outside"><span class="envelope__glint"></span></div>
+					<div class="envelope__inside"></div>
+				</div>
+				<button class="seal" type="button" aria-label="{{aria.openEnvelope}}" title="{{content.openLabel}}">
+					<svg viewBox="0 0 120 120" aria-hidden="true">
+						<defs>
+							<linearGradient id="wax" x2=".42" y2="1">
+								<stop stop-color="var(--seal-light)" />
+								<stop offset=".22" stop-color="var(--seal-base)" />
+								<stop offset=".7" stop-color="var(--seal-dark)" />
+								<stop offset=".94" stop-color="var(--seal-rim)" />
+								<stop offset="1" stop-color="var(--seal-deep)" />
+							</linearGradient>
+							<radialGradient id="stamp" cx=".35" cy=".25" r=".8">
+								<stop stop-color="var(--seal-light)" />
+								<stop offset=".8" stop-color="var(--seal-base)" />
+								<stop offset="1" stop-color="var(--seal-dark)" />
+							</radialGradient>
+							<path id="edge"
+								d="M60 5C73 6 78 3 86 10S101 16 104 26S116 41 114 54S120 72 111 83S106 98 93 104S81 115 67 114S49 119 37 111S20 108 15 94S4 82 6 67S1 52 7 39S11 23 25 16S37 5 48 6Z" />
+							<path id="heart"
+								d="M60 83C55 77 35 65 35 51C35 37 52 34 60 48C68 34 85 37 85 51C85 65 65 77 60 83Z" />
+							<g id="impression">
+								<use href="#edge" y="2" fill="var(--seal-deep)" />
+								<use href="#edge" fill="url(#wax)" stroke="var(--seal-dark)" />
+								<use href="#edge" transform="translate(3 3) scale(.95)" fill="none"
+									stroke="var(--seal-highlight)" stroke-width="1.6" opacity=".55" />
+								<circle cx="60" cy="61" r="46" fill="var(--seal-highlight)" />
+								<circle cx="60" cy="59" r="46" fill="var(--seal-deep)" />
+								<circle cx="60" cy="60" r="44" fill="url(#stamp)" />
+								<circle cx="60" cy="60" r="40" fill="none" stroke="var(--seal-emboss-light)"
+									stroke-width="2" />
+								<circle cx="60" cy="61" r="39" fill="none" stroke="var(--seal-emboss)"
+									stroke-width="2" />
+								<circle cx="60" cy="60" r="34" fill="none" stroke="var(--seal-highlight)"
+									stroke-dasharray=".4 5.53" stroke-linecap="round" stroke-width="1.6" />
+								<use href="#heart" y="3" fill="var(--seal-deep)" />
+								<use href="#heart" y="-1" fill="var(--seal-highlight)" />
+								<use href="#heart" fill="url(#wax)" />
+								<path d="M39 52Q43 38 54 46M65 46Q75 36 81 49M17 29Q23 19 34 17M65 10L78 11"
+									stroke="var(--seal-highlight)" stroke-width="2" stroke-linecap="round"
+									fill="none" />
+							</g>
+							<clipPath id="left">
+								<path d="M60 0V22L55 36L64 52L57 62L63 77L56 98L60 120H0V0Z" />
+							</clipPath>
+							<clipPath id="right">
+								<path d="M60 0V22L55 36L64 52L57 62L63 77L56 98L60 120H120V0Z" />
+							</clipPath>
+						</defs>
+						<g class="seal__fragment seal__fragment--left">
+							<use href="#impression" clip-path="url(#left)" />
+						</g>
+						<g class="seal__fragment seal__fragment--right">
+							<use href="#impression" clip-path="url(#right)" x="-.7" />
+						</g>
+						<path class="seal__crack" d="M60 6V22L55 36L64 52L57 62L63 77L56 98L59 114" fill="none"
+							stroke="var(--seal-crack)" stroke-width="2" />
+					</svg>
+				</button>
+			</div>
+			<button type="button" class="gift__hint">{{content.openHint}}</button>
+		</section>
+		<section class="gift selection" hidden inert>
+			<div class="gift__intro">
+				<h1 class="gift__title">{{content.selectionTitle}}</h1>
+				<p class="gift__subtitle">{{content.selectionHint}}</p>
+			</div>
+			<div class="deck" role="group" aria-label="{{aria.cardGroup}}"></div>
+			<p class="gift__hint">{{content.selectionWarning}}</p>
+		</section>
 	</main>
+	<footer class="landing-action" style="display: var(--landing-action, none)">
+		<a href="/app/gifts/new">Create a gift <span aria-hidden="true">→</span></a>
+	</footer>
 </body>
+
 </html>
