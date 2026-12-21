@@ -16,7 +16,7 @@
     "name": "You"
   },
   "sender": {
-    "name": "[YOUR NAME]"
+    "name": "Unseal"
   },
   "content": {
     "title": "For you",
@@ -30,6 +30,8 @@
     "completionText": "It's a date."
   },
   "ui": {
+    "demoLabel": "Interactive gift demo · No account needed",
+    "replayDemo": "Replay demo",
     "brand": "Unseal",
     "soundToggle": "Sound",
     "soundOn": "Sound on",
@@ -48,7 +50,7 @@
   "interaction": {
     "mode": "pick-one",
     "shuffle": true,
-    "allowReplay": false,
+    "allowReplay": true,
     "persistProgress": true
   },
   "effects": {

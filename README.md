@@ -1,8 +1,33 @@
-# Vite + SCSS Web Starter Template
+# Unseal
 
-A clean, lightweight boilerplate for responsive multi-page websites powered by **Vite** and **Sass (SCSS)**.
+## Portfolio
 
-## Project Structure
+[Try the interactive gift demo](https://unseal-b38.pages.dev/) · No account needed
+
+Unseal turns personal messages, photos and links into a sealed digital letter. A sender can write the cards alone or invite friends to contribute notes and review them before sharing the gift.
+
+**How the reveal works**
+
+- **Demo:** the browser downloads all five sample cards with the page. Break the seal, pick a card and watch it flip. The demo saves the choice in local storage when available. **Replay demo** clears just that demo’s progress.
+- **Published pick-one gift:** the sealed response contains presentation settings, envelope copy and the card count. Opening returns opaque slots. The first successful pick fixes the result for that link in Postgres. The API returns the selected card, including a temporary photo URL if needed. Subsequent visits show the same card.
+- **Published open-all gift:** opening returns every included card. The reader loads photos as needed.
+
+**Stack:** Vite, Sass, vanilla JavaScript, GSAP and canvas-confetti for the player. React and TypeScript for the builder. Cloudflare Pages Functions and Workers, Neon Auth, Postgres with RLS, Neon Data API and private Neon Object Storage.
+
+**20-second builder walkthrough** — Start signed in with a pick-one draft ready.
+
+| Time | Action |
+| --- | --- |
+| 0–7 s | Add two cards and paste a short message into each. |
+| 7–11 s | Choose **Seal & Send**, confirm and copy the recipient link. |
+| 11–15 s | Paste the link into a private browser window. |
+| 15–20 s | Break the seal, choose a card and hold on the reveal. |
+
+---
+
+## Original Vite + SCSS starter notes
+
+### Project Structure
 
 ```text
 ├── src/
