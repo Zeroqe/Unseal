@@ -1,0 +1,35 @@
+@use "../pxtorem" as *;
+
+.collection {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: rem(12);
+	margin-top: rem(22);
+	padding: clamp(#{rem(16)}, 3vw, #{rem(32)});
+	border: 1px solid #ded5c9;
+	border-radius: rem(16);
+	background: #fffefa;
+	h2 { font: 500 #{rem(32)}/1.1 var(--font-display); }
+	strong { color: #742332; }
+	input {
+		display: block;
+		width: 100%;
+		margin-block: rem(10);
+		font-size: rem(16);
+	}
+	&__controls { display: flex; flex-wrap: wrap; align-items: center; gap: rem(16); }
+}
+
+.join {
+	form { margin: rem(24) 0 rem(12); grid-template-columns: minmax(0,1fr); }
+	textarea { resize: vertical; min-width: 0; font: inherit; font-size: rem(16); }
+	input[type=file] { overflow: hidden; }
+}
+.collection input, .join textarea {
+	padding: rem(12);
+	border: 1px solid #ded5c9;
+	border-radius: rem(8);
+	background: white;
+	color: inherit;
+}
+.join small, .collection small { color: #716358; font-size: rem(13); }

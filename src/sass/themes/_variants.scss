@@ -1,0 +1,89 @@
+@use "../pxtorem" as *;
+
+[data-theme="school"] {
+	--color-bg: #e7eee8;
+	--color-bg-light: #fafbf5;
+	--color-bg-deep: #ceded6;
+	--color-accent: #28443e;
+	--envelope-flap: #72938a;
+	--envelope-left: #618179;
+	--envelope-right: #52716a;
+	--envelope-front: #739289;
+	--envelope-inner: #354e48;
+	--envelope-lining: #28443e;
+	--seal-base: #28443e;
+	--seal-light: #597c71;
+	--seal-highlight: #91ada3;
+	--seal-deep: #112923;
+	--seal-dark: #19362f;
+	--seal-rim: #45675e;
+	--seal-emboss: #142922;
+	--seal-emboss-light: #72938a;
+}
+
+[data-theme="celebration"] {
+	--color-bg: #f7ebd8;
+	--color-bg-light: #fffaf0;
+	--color-bg-deep: #ead2ae;
+	--color-accent: #844831;
+	--envelope-flap: #e7b97e;
+	--envelope-left: #d29d63;
+	--envelope-right: #cb955a;
+	--envelope-front: #e2b378;
+	--envelope-inner: #9c6038;
+	--envelope-lining: #844831;
+	--seal-base: #844831;
+	--seal-light: #ac6941;
+	--seal-highlight: #e1a775;
+	--seal-deep: #512817;
+	--seal-dark: #6a331c;
+	--seal-rim: #9b5535;
+	--seal-emboss: #512817;
+	--seal-emboss-light: #ce8656;
+}
+
+:is([data-theme="school"], [data-theme="celebration"]) {
+	--card-title: var(--color-accent);
+	--card-signature: var(--color-accent);
+	--card-back: var(--seal-base);
+	--card-back-light: var(--seal-light);
+	--card-back-dark: var(--seal-dark);
+	--color-focus: var(--color-accent);
+}
+
+.card__link {
+	color: var(--card-title);
+	font-weight: 600;
+	text-underline-offset: .2em;
+	padding: rem(6);
+	pointer-events: auto;
+}
+
+#scene {
+	overflow-wrap: anywhere;
+	.deck:not(:has(> :nth-child(5):last-child)) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: rem(12);
+		.deck__slot {
+			width: min(#{rem(172)}, 29%);
+			--turn: 0deg;
+			--offset: 0px;
+		}
+	}
+}
+
+.delivery, .delivery__pages {
+	gap: rem(24);
+	button {
+		padding: rem(12) rem(18);
+		color: var(--color-on-accent);
+		background: var(--color-accent);
+		border-radius: rem(8);
+	}
+}
+.delivery {
+	.gift__title { font-size: clamp(#{rem(36)}, 5vw, #{rem(62)}); }
+	&__pages { display: flex; align-items: center; gap: rem(12); }
+}

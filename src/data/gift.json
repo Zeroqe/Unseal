@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "gift-001",
+  "locale": "en",
+  "theme": "romantic",
+  "meta": {
+    "title": "A letter for you — Unseal",
+    "description": "Someone left you a little surprise. Break the seal and pick a card.",
+    "author": "Unseal"
+  },
+  "packaging": {
+    "type": "envelope",
+    "variant": "wax-seal"
+  },
+  "recipient": {
+    "name": "You"
+  },
+  "sender": {
+    "name": "[YOUR NAME]"
+  },
+  "content": {
+    "title": "For you",
+    "subtitle": "A little something, just for you.",
+    "openLabel": "Open the letter",
+    "openHint": "Break the seal",
+    "selectionTitle": "Pick one",
+    "selectionHint": "Go with your first instinct.",
+    "selectionWarning": "You can only pick one.",
+    "signatureLabel": "With love,",
+    "completionText": "It's a date."
+  },
+  "ui": {
+    "brand": "Unseal",
+    "soundToggle": "Sound",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off"
+  },
+  "aria": {
+    "openEnvelope": "Break the seal and open the letter",
+    "chooseCard": "Choose card {index} of {total}",
+    "cardGroup": "Choose one of five cards",
+    "opening": "Opening your letter.",
+    "cardsReady": "Five cards are ready. Choose one.",
+    "revealing": "Revealing your card.",
+    "revealed": "Your surprise is ready.",
+    "savedCard": "Your previously chosen card."
+  },
+  "interaction": {
+    "mode": "pick-one",
+    "shuffle": true,
+    "allowReplay": false,
+    "persistProgress": true
+  },
+  "effects": {
+    "sound": true,
+    "haptics": true,
+    "confetti": true
+  },
+  "cards": [
+    {
+      "id": "card-001",
+      "type": "text",
+      "title": "A night under the stars",
+      "text": "I'll pack a blanket, your favourite snacks and something warm to drink. You just have to tell me when you're free.",
+      "photo": null,
+      "author": null
+    },
+    {
+      "id": "card-002",
+      "type": "text",
+      "title": "Breakfast in bed",
+      "text": "Pick a morning. I'll make breakfast, bring it to you and take care of the dishes. You get to stay in bed.",
+      "photo": null,
+      "author": null
+    },
+    {
+      "id": "card-003",
+      "type": "text",
+      "title": "Our first date, again",
+      "text": "Let's go back to where it all started. Same place, same two people, a few more stories to tell.",
+      "photo": null,
+      "author": null
+    },
+    {
+      "id": "card-004",
+      "type": "text",
+      "title": "An evening entirely yours",
+      "text": "Dinner, a film, a long walk or absolutely nothing. You choose how we spend the evening. I'll take care of the rest.",
+      "photo": null,
+      "author": null
+    },
+    {
+      "id": "card-005",
+      "type": "text",
+      "title": "A surprise date",
+      "text": "Keep one evening free. I'll plan everything and tell you what to wear. The rest is a surprise.",
+      "photo": null,
+      "author": null
+    }
+  ]
+}

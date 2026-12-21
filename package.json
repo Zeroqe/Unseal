@@ -6,12 +6,28 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pages:dev": "wrangler pages dev dist --compatibility-date=2026-01-01 --compatibility-flags=nodejs_compat"
   },
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "sass": "^1.108.2",
-    "vite": "^8.3.8"
+    "typescript": "^7.1.2",
+    "vite": "^8.3.8",
+    "wrangler": "^4.176.0"
+  },
+  "dependencies": {
+    "@neon/neon-js": "^0.10.3",
+    "@neondatabase/serverless": "^1.2.2",
+    "aws4fetch": "^1.0.20",
+    "canvas-confetti": "^1.9.4",
+    "gsap": "^3.15.1",
+    "jose": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

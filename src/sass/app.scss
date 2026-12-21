@@ -1,0 +1,119 @@
+@use "/src/sass/libs/modern-normalize.min.css";
+@use "base/reset";
+@use "base/fonts";
+@use "base/variables";
+@use "pxtorem" as *;
+@use "app/gifts";
+@use "app/builder";
+@use "app/collection";
+@use "app/moderation";
+
+$wine: #742332;
+$line: #ded5c9;
+
+body {
+	margin: 0;
+	background: #fbfaf7;
+	color: #30251f;
+	font: 500 #{rem(14)}/1.5 var(--font-body);
+}
+
+.shell {
+	max-width: rem(1160);
+	margin-inline: auto;
+	padding: rem(18) var(--page-gutter);
+
+	&__header, nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(#{rem(12)}, 3vw, #{rem(32)});
+		flex-wrap: wrap;
+	}
+
+	&__header {
+		justify-content: space-between;
+		border-bottom: 1px solid $line;
+		font-size: rem(13);
+	}
+
+	a, .link {
+		color: $wine;
+		text-underline-offset: rem(4);
+	}
+
+	&__header a, .link {
+		display: inline-flex;
+		align-items: center;
+		min-height: rem(48);
+		text-decoration: none;
+	}
+
+	[aria-current] { box-shadow: inset 0 -2px $wine; }
+	.link { border: none; background: none; padding: 0; cursor: pointer; }
+	:focus-visible { outline: rem(2) solid $wine; outline-offset: rem(3); }
+}
+
+.brand {
+	text-transform: uppercase;
+	font-weight: 600;
+	letter-spacing: var(--tracking-brand);
+}
+
+.panel, .loading {
+	margin: clamp(#{rem(24)}, 6svh, #{rem(80)}) auto;
+	max-width: rem(456);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.panel {
+	h1 {
+		font: 500 clamp(#{rem(40)}, 5vw, #{rem(56)})/1.04 var(--font-display);
+		letter-spacing: var(--tracking-display);
+		margin-bottom: rem(26);
+	}
+
+	form { display: grid; gap: rem(16); text-align: left; }
+	label { display: grid; gap: rem(6); min-width: 0; }
+	input, select, button {
+		width: 100%;
+		min-width: 0;
+		min-height: rem(48);
+		padding: rem(10) rem(14);
+		border: 1px solid $line;
+		border-radius: rem(8);
+		background: white;
+	}
+	input, select { font-size: rem(16); color: inherit; }
+	input:read-only { background: #f0ede7; color: #66574e; }
+	button {
+		background: $wine;
+		color: white;
+		font-weight: 600;
+		cursor: pointer;
+		border-color: transparent;
+	}
+	button:disabled { opacity: .65; cursor: wait; }
+	.google { background: white; color: inherit; border-color: $line; }
+	.forgot { justify-self: end; font-size: rem(13); }
+	p { margin-top: rem(18); }
+	[role="alert"] { color: $wine; }
+	@media (hover: hover) {
+		button:enabled:hover { background: #581925; color: white; }
+	}
+	@media (min-width: 600px) {
+		padding: rem(40);
+		border: 1px solid $line;
+		border-radius: rem(16);
+		background: #fffefa;
+	}
+}
+
+.divider {
+	display: flex;
+	align-items: center;
+	gap: rem(14);
+	margin: rem(16) auto;
+	color: #716358;
+	&::before, &::after { content: ""; height: 1px; background: $line; flex: 1; }
+}

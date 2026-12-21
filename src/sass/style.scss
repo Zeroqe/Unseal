@@ -1,38 +1,11 @@
 @use "/src/sass/libs/modern-normalize.min.css";
-
-h1,
-h2,
-h3,
-h4,
-h5,
-figure,
-p,
-ol,
-ul {
-	margin: 0;
-}
-
-ol[role="list"],
-ul[role="list"] {
-	list-style: none;
-	padding-inline: 0;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-	font-size: inherit;
-	font-weight: inherit;
-}
-
-img {
-	display: block;
-	max-inline-size: 100%;
-}
-
-html {
-	font-family: "Barlow", sans-serif;
-	scroll-behavior: smooth;
-}
+@use "base/reset";
+@use "base/fonts";
+@use "base/variables";
+@use "themes/romantic";
+@use "themes/variants";
+@use "base/global";
+@use "blocks/gift";
+@use "blocks/envelope";
+@use "blocks/deck";
+@use "blocks/card";

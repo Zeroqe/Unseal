@@ -1,0 +1,16 @@
+{
+  "one": "1 note inside",
+  "many": "{count} notes inside",
+  "reader": "Reader",
+  "board": "All notes",
+  "search": "Find by name or text",
+  "empty": "No notes found",
+  "clear": "Clear search",
+  "prev": "Prev",
+  "next": "Next",
+  "first": "Go to the first note",
+  "photo": "Gift photo",
+  "missing": "Photo unavailable",
+  "anonymous": "Anonymous",
+  "note": "Note"
+}

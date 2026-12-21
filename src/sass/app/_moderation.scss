@@ -1,0 +1,71 @@
+@use "../pxtorem" as *;
+
+.pending {
+	display: block;
+	padding: rem(10) rem(14);
+	background: #f5ebe6;
+	color: #742332;
+	border-radius: rem(8);
+	font-size: rem(13);
+	overflow-wrap: anywhere;
+}
+.moderation {
+	overflow-wrap: anywhere;
+	.gifts__heading .link { white-space: nowrap; }
+	@media (max-width: 539px) {
+		.gifts__heading {
+			margin-block: rem(20) rem(10);
+			h1 { font-size: rem(30); }
+		}
+		.moderation__bar { margin-block: rem(12); gap: rem(10); }
+		.moderation__list { margin-top: rem(12); }
+		.note { gap: rem(12); }
+		.note__photo { height: rem(120); }
+	}
+	&__bar {
+		margin: rem(22) 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: rem(16);
+		.gifts__tabs { margin: 0; gap: clamp(#{rem(9)}, 3vw, #{rem(32)}); }
+	}
+	&__list { display: grid; gap: rem(18); margin-block: rem(20); }
+	&__editor textarea {
+		display: block;
+		font-size: rem(16);
+		width: 100%;
+		padding: rem(12);
+		border: 1px solid #ded5c9;
+		resize: vertical;
+	}
+	[role=alert] { color: #742332; }
+	@media (min-width: 960px) {
+		&__list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+	}
+}
+.note {
+	display: flex;
+	flex-wrap: wrap;
+	gap: rem(20);
+	&__copy { flex: 1 1 rem(230); min-width: 0; }
+	h2 { margin: rem(6) 0 rem(10); }
+	p { white-space: pre-wrap; margin-block: rem(6) rem(16); }
+	fieldset { display:flex; flex-wrap:wrap; gap:rem(16); padding:0; border:none; min-width:0; }
+	&__photo {
+		width: 100%;
+		padding: 0;
+		height: rem(170);
+		border: 0;
+		border-radius: rem(10);
+		background: #f5ebe6;
+		cursor: zoom-in;
+		img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+		@media (min-width: 540px) { width: rem(140); }
+	}
+	&__zoom {
+		max-width: 94vw;
+		img { max-height: 76svh; max-width: 86vw; display: block; object-fit: contain; }
+	}
+}

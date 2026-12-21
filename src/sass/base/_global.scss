@@ -1,0 +1,43 @@
+@use "../pxtorem" as *;
+
+html {
+	font-family: var(--font-body);
+	color: var(--color-text);
+	background: var(--color-bg);
+}
+
+body {
+	position: relative;
+	isolation: isolate;
+	background: radial-gradient(ellipse at 46% 38%, var(--color-bg-light), var(--color-bg) 57%, var(--color-bg-deep) 115%);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--texture-paper);
+		opacity: var(--texture-bg-opacity);
+	}
+}
+
+button {
+	cursor: pointer;
+	background: none;
+	color: inherit;
+	padding: 0;
+	border: 0;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+
+	&:focus-visible {
+		outline: rem(2) solid var(--color-focus);
+		outline-offset: rem(5);
+	}
+}
+
+svg { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+	button { transition: none !important; }
+}

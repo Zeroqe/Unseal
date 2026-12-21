@@ -1,0 +1,181 @@
+@use "../pxtorem" as *;
+
+.envelope {
+	--fold: polygon(0 0, 100% 0, 53% 96%, 51% 99%, 50% 99.5%, 49% 99%, 47% 96%);
+	position: relative;
+	width: min(85vw, 100%, var(--envelope-max-width), max(#{rem(306)}, 68svh));
+	aspect-ratio: var(--envelope-ratio);
+	background: var(--envelope-body);
+	border-radius: var(--radius-envelope);
+	box-shadow: var(--shadow-envelope), var(--shadow-envelope-contact);
+
+	&__back, &__lining, &__fold, &__front, &__ornament, &__flap, &__outside, &__inside {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	&__back { background: var(--envelope-back); }
+	&__lining {
+		background: var(--envelope-lining);
+		clip-path: polygon(1% 1%, 99% 1%, 50% 64%);
+	}
+
+	&__fold--left {
+		clip-path: polygon(0 0, 56% 55%, 0 100%);
+		background: linear-gradient(135deg, var(--envelope-left), var(--envelope-inner));
+	}
+
+	&__fold--right {
+		clip-path: polygon(100% 0, 44% 55%, 100% 100%);
+		background: linear-gradient(225deg, var(--envelope-right), var(--envelope-inner));
+	}
+
+	&__front {
+		clip-path: polygon(0 100%, 50% 37%, 100% 100%);
+		background: linear-gradient(165deg, var(--color-paper-light), var(--envelope-front) 65%, var(--envelope-left));
+		box-shadow: inset 0 -2px var(--envelope-edge);
+	}
+
+	&__fold::after, &__front::after, &__outside::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--texture-paper);
+		opacity: var(--texture-paper-opacity);
+	}
+
+	&__flap {
+		height: 62%;
+		transform-origin: center top;
+		transform-style: preserve-3d;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0 0 -7%;
+			clip-path: var(--fold);
+			background: linear-gradient(38deg, transparent 48%, var(--envelope-fold) 51%) left / 50% 100% no-repeat,
+				linear-gradient(-38deg, transparent 48%, var(--envelope-fold) 51%) right / 50% 100% no-repeat;
+			opacity: .6;
+		}
+	}
+
+	&__outside, &__inside {
+		clip-path: var(--fold);
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+	}
+
+	&__outside {
+		overflow: clip;
+		background: linear-gradient(160deg, var(--color-paper-light), var(--envelope-flap) 40%, var(--envelope-left));
+		box-shadow: inset 0 1px var(--color-paper-light);
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(120deg, var(--gold-muted), var(--gold-light), var(--gold-base));
+			clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 1%, 50% 101%, 0 1%);
+			transform: translateY(-5%);
+		}
+	}
+
+	&__inside {
+		background: var(--envelope-flap-inner);
+		transform: rotateX(180deg) scaleY(-1);
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0 4% 7%;
+			clip-path: var(--fold);
+			background: var(--envelope-lining);
+		}
+	}
+
+	&__glint {
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 25%;
+		background: linear-gradient(110deg, transparent 20%, var(--gold-highlight), transparent 80%);
+		opacity: 0;
+	}
+}
+
+.seal {
+	position: absolute;
+	top: 56%;
+	left: 50%;
+	translate: -50% -50%;
+	width: clamp(#{rem(68)}, 21%, #{rem(104)});
+	aspect-ratio: 1;
+	border-radius: 50%;
+	transition: transform 220ms var(--ease-ui);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 5%;
+		border-radius: inherit;
+		box-shadow: var(--shadow-seal);
+	}
+
+	svg { position: relative; width: 100%; }
+
+	@media (hover: hover) {
+		&:hover { transform: translateY(rem(-2)) scale(1.035); }
+	}
+
+	&:active { transform: scale(.96); }
+}
+
+@media (min-width: 1200px) {
+	.envelope {
+		--envelope-max-width: #{rem(584)};
+		box-shadow: var(--shadow-envelope), var(--shadow-envelope-contact), 0 rem(10) rem(10) rem(-9) var(--envelope-fold);
+	}
+}
+
+.envelope {
+	&__flap { z-index: 4; }
+	&__flap--open { z-index: 1; }
+	&__fold, &__front, &__ornament { z-index: 3; }
+
+	&__stack {
+		position: absolute;
+		z-index: 2;
+		top: 30%;
+		left: 36%;
+		width: 28%;
+		aspect-ratio: 5 / 7;
+		visibility: hidden;
+		border-radius: rem(7);
+		box-shadow: var(--shadow-card);
+
+		.card__back {
+			border: 1px solid var(--card-face-edge);
+			@for $i from 1 through 5 {
+				&:nth-child(#{$i}) { rotate: ($i - 3) * 2deg; }
+			}
+		}
+	}
+}
+
+.seal {
+	z-index: 5;
+	&__fragment { transform-origin: center; transform-box: view-box; }
+	&__crack { opacity: 0; transition: opacity 180ms; }
+	&--pressed { transform: scale(.94) !important; }
+	&--pressed &__crack { opacity: .48; }
+	&--opening &__crack { transition: none; }
+	&--opening::before { opacity: 0; transition: opacity 280ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.seal__crack, .seal--opening::before { transition: none; }
+	.seal.seal--pressed, .seal.seal:hover, .seal.seal:active { transform: none !important; }
+}

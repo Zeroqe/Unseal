@@ -1,0 +1,13 @@
+/app /app/ 301
+/auth /auth/ 301
+/app/profile /app/ 200
+/app/profile/ /app/ 200
+/app/gifts/* /app/ 200
+/auth/callback /auth/ 200
+/auth/reset-password /auth/ 200
+/login /auth/ 200
+/register /auth/ 200
+/forgot-password /auth/ 200
+/preview /preview/ 301
+/g/* /g/ 200
+/join/* /join/ 200

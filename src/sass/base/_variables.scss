@@ -1,0 +1,31 @@
+@use "../pxtorem" as *;
+
+:root {
+	--font-display: "Cormorant Garamond", Georgia, serif;
+	--font-body: "Manrope", Arial, sans-serif;
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--line-height-display: 1.05;
+	--line-height-body: 1.6;
+	--line-height-ui: 1.4;
+	--tracking-display: -.025em;
+	--tracking-body: 0;
+	--tracking-label: .14em;
+	--tracking-brand: .22em;
+	--fs-brand: clamp(#{rem(13)}, 1.2vw, #{rem(15)});
+	--fs-title: clamp(#{rem(44)}, 3.4vw + #{rem(32)}, #{rem(80)});
+	--fs-subtitle: clamp(#{rem(15)}, 1.4vw, #{rem(18)});
+	--fs-hint: clamp(#{rem(13)}, 1.2vw, #{rem(15)});
+	--page-gutter: clamp(#{rem(20)}, 4vw, #{rem(64)});
+	--envelope-max-width: #{rem(540)};
+	--envelope-ratio: 1.58;
+	--radius-envelope: #{rem(4)};
+	--tap-target: #{rem(48)};
+	--duration-fast: 180ms;
+	--duration-ui: 280ms;
+	--ease-ui: cubic-bezier(.22, 1, .36, 1);
+	@each $step in 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 {
+		--space-#{$step}: #{rem($step * 4)};
+	}
+}

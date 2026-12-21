@@ -1,0 +1,64 @@
+@use "../pxtorem" as *;
+
+[hidden] { display: none; }
+.masthead { z-index: 5; }
+.announcement {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+	overflow: hidden;
+}
+
+button.gift__hint {
+	min-height: var(--tap-target);
+	margin-block: calc(clamp(#{rem(28)}, 5svh, #{rem(36)}) - #{rem(14)}) rem(-14);
+}
+
+.selection {
+	&[inert] { position: absolute; inset: 0 0 auto; }
+
+	.gift__title { font-size: clamp(#{rem(36)}, 5vw, #{rem(64)}); }
+	.gift__intro { margin-bottom: clamp(#{rem(24)}, 5svh, #{rem(56)}); }
+	.gift__hint {
+		font-size: rem(13);
+		letter-spacing: .045em;
+		color: var(--color-text-secondary);
+	}
+}
+
+.deck {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	--gap: clamp(#{rem(10)}, 3vw, #{rem(12)});
+	gap: rem(18) var(--gap);
+	width: min(100%, #{rem(450)} + 2 * var(--gap));
+
+	.deck__slot {
+		grid-column: span 2;
+		&:nth-child(4) { grid-column: 2 / span 2; }
+	}
+
+	@media (min-width: 1024px) {
+		--angle: 9deg;
+		--drop: #{rem(40)};
+		width: min(87vw, #{rem(1160)});
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 4%;
+		margin-block: rem(24) var(--drop);
+
+		.deck__slot {
+			&, &:nth-child(4) { grid-column: auto; }
+			&:nth-child(1) { --turn: calc(-1 * var(--angle)); --offset: var(--drop); }
+			&:nth-child(2) { --turn: calc(-.5 * var(--angle)); --offset: #{rem(14)}; }
+			&:nth-child(4) { --turn: calc(.5 * var(--angle)); --offset: #{rem(14)}; }
+			&:nth-child(5) { --turn: var(--angle); --offset: var(--drop); }
+		}
+	}
+
+	@media (min-width: 1200px) {
+		--angle: 12deg;
+		--drop: #{rem(52)};
+	}
+}
+

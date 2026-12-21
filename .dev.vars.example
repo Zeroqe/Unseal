@@ -1,0 +1,17 @@
+# Runtime only. Copy to .dev.vars for local Pages development.
+# Pages Functions + standalone cleanup Worker (configure each separately).
+# Raw pooled postgresql:// URI, same branch as both public Neon endpoints.
+DATABASE_URL=""
+# Private bucket, branch-specific S3 credentials. Never use VITE_ here.
+AWS_ENDPOINT_URL_S3=""
+AWS_ACCESS_KEY_ID=""
+AWS_SECRET_ACCESS_KEY=""
+AWS_REGION=""
+UNSEAL_MEDIA_BUCKET="uploads"
+
+# Pages Functions only. Same URL as the public Auth endpoint.
+NEON_AUTH_URL=""
+# Optional override, same Neon issuer. Default: NEON_AUTH_URL/.well-known/jwks.json
+# NEON_AUTH_JWKS_URL=""
+# Required off localhost. Generate 32 random bytes or more, encoded as hex.
+RATE_LIMIT_SECRET=""
