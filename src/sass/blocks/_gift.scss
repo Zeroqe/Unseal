@@ -43,7 +43,7 @@
 	padding: max(#{rem(88)}, env(safe-area-inset-top) + #{rem(64)}) var(--page-gutter) max(#{rem(40)}, env(safe-area-inset-bottom));
 	text-align: center;
 
-	&__intro { margin-bottom: clamp(#{rem(40)}, 7svh, #{rem(80)}); }
+	&__intro { margin-bottom: calc(clamp(#{rem(40)}, 7svh, #{rem(80)}) - var(--intro-trim, 0px)); }
 
 	&__title {
 		font: var(--font-weight-medium) var(--fs-title)/var(--line-height-display) var(--font-display);

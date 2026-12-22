@@ -19,7 +19,7 @@
 		/* Only the homepage includes this head. Other players reuse the body. */
 		body { --landing-action: flex; }
 		body > main > .gift {
-			min-height: calc(100svh - 4.5rem - env(safe-area-inset-bottom));
+			min-height: calc(100svh - var(--footer-height, 4.5rem) - env(safe-area-inset-bottom));
 		}
 		body > main > .result .card--result {
 			max-width: max(16rem, calc((100svh - 15rem) / 1.4));
@@ -55,12 +55,25 @@
 			min-height: 3rem;
 			padding: 0 1.75rem;
 			border-radius: 2rem;
-			background: var(--color-accent);
-			color: var(--color-on-accent);
-			box-shadow: var(--shadow-control);
+			border: 1px solid var(--color-accent);
+			background: var(--color-control-bg);
+			color: var(--color-accent);
 			font-size: .9375rem;
 			font-weight: 600;
 			text-decoration: none;
+		}
+		.landing-action--revealed a {
+			background: var(--color-accent);
+			color: var(--color-on-accent);
+			box-shadow: var(--shadow-control);
+		}
+		@media (max-height: 680px) {
+			body {
+				--footer-height: 4.25rem;
+				--intro-trim: .375rem;
+				--deck-row-gap: .875rem;
+			}
+			.landing-action { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
 		}
 		@media (max-width: 380px) {
 			.landing-action :is(a, button) { padding-inline: .75rem; }

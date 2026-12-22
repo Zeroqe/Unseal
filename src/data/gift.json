@@ -30,6 +30,7 @@
     "completionText": "It's a date."
   },
   "ui": {
+    "demoSubtitle": "Open the envelope and choose one of five surprises.",
     "demoLabel": "Interactive gift demo · No account needed",
     "replayDemo": "Replay demo",
     "brand": "Unseal",

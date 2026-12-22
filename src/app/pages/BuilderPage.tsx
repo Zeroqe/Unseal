@@ -25,6 +25,65 @@ export function BuilderPage({ id }: { id: string }) {
 	return <Builder initial={data} reload={reload} />;
 }
 
+const compactCards = matchMedia("(width < 740px)");
+
+function CardNavigator({ cards, index, select }: { cards: Card[]; index: number; select: (id: string) => void }) {
+	const [compact, setCompact] = useState(compactCards.matches);
+	const picker = useRef<HTMLDialogElement>(null);
+	const list = useRef<HTMLDivElement>(null);
+	const current = cards[index];
+
+	useEffect(() => {
+		const resize = () => setCompact(compactCards.matches);
+		compactCards.addEventListener("change", resize);
+		return () => compactCards.removeEventListener("change", resize);
+	}, []);
+
+	useEffect(() => {
+		const box = list.current;
+		const active = box?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+		if (!box || !active || compact) return;
+		const reveal = () => {
+			const top = active.offsetTop;
+			if (top < box.scrollTop) box.scrollTop = top;
+			else if (top + active.offsetHeight > box.scrollTop + box.clientHeight)
+				box.scrollTop = top + active.offsetHeight - box.clientHeight;
+		};
+		const observer = new ResizeObserver(reveal);
+		observer.observe(box);
+		reveal();
+		return () => observer.disconnect();
+	}, [compact, index, current?.id]);
+
+	const choices = <div className="card-nav__list" ref={list}>
+		{cards.map((item, i) => <button key={item.id} className="choice" aria-pressed={i === index}
+			onClick={() => { picker.current?.close(); select(item.id); }}>
+			<small>{String(i + 1).padStart(2,"0")}</small>
+			<span>{cardLabel(item)}</span>
+			{!item.is_visible && <small>Hidden</small>}
+		</button>)}
+	</div>;
+	if (!compact || !current) return <><h2>Cards</h2>{choices}</>;
+
+	return <>
+		<button className="card-nav__toggle" aria-haspopup="dialog" onClick={() => {
+			picker.current?.showModal();
+			list.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+		}}>
+			Card {String(index + 1).padStart(2,"0")} of {cards.length}{!current.is_visible && " (hidden)"}
+			<span> · {cardLabel(current)}</span>
+		</button>
+		<div className="card-nav__steps">
+			<button disabled={index === 0} onClick={() => select(cards[index - 1].id)}>← Previous</button>
+			<button disabled={index === cards.length - 1} onClick={() => select(cards[index + 1].id)}>Next →</button>
+		</div>
+		<dialog ref={picker} className="card-nav__picker paper" aria-label="Choose a card">
+			<header><h2>Cards</h2><button onClick={() => picker.current?.close()}>Close</button></header>
+			{choices}
+		</dialog>
+	</>;
+}
+
 function Builder({ initial, reload }: { initial: { gift: Gift; cards: Card[] }; reload: () => void }) {
 	const [gift, setGift] = useState(initial.gift);
 	const version = useRef(gift.version);
@@ -154,24 +213,24 @@ function Builder({ initial, reload }: { initial: { gift: Gift; cards: Card[] }; 
 		<fieldset disabled={uploading || busy || conflict}>
 			{details ? <CopyFields gift={gift} change={changeGift} /> :
 			<div className="workspace">
-				<aside className="paper">
-					<h2>Cards</h2>
-					{cards.map((item, i) => <button key={item.id} className="choice" aria-pressed={item === card} onClick={() => select(item.id)}>
-						<small>{String(i + 1).padStart(2,"0")}</small>{cardLabel(item)}
-						{!item.is_visible && <small>Hidden</small>}
-					</button>)}
+				<aside className="paper card-nav">
+					<CardNavigator cards={cards} index={index} select={select} />
 					<button className="action" disabled={failed || full} onClick={() => add()}>{full?"Deck full · 60 cards":"+ Add card"}</button>
 				</aside>
 				{!card ? <div className="paper"><h2>Start with a note</h2><p>Add your first card to write a surprise.</p></div> :
 				<div className="paper fields">
-					<h2>Card {String(index + 1).padStart(2,"0")}</h2>
-					{card.source==="collaborator" && <span className="pending">From collaborator{card.author_name && " · "+card.author_name}</span>}
+					<header className="fields__wide">
+						<h2>Card {String(index + 1).padStart(2,"0")}</h2>
+						{card.source==="collaborator" && <small>From collaborator{card.author_name && " · "+card.author_name}</small>}
+					</header>
 					<div className="tools">
-						<button disabled={!index || failed} onClick={() => move(-1)}>↑ Move up</button>
-						<button disabled={index === cards.length - 1 || failed} onClick={() => move(1)}>↓ Move down</button>
+						<div className="tools__order" role="group" aria-label="Card order">
+							<button disabled={!index || failed} onClick={() => move(-1)}>↑ Move up</button>
+							<button disabled={index === cards.length - 1 || failed} onClick={() => move(1)}>↓ Move down</button>
+						</div>
 						<button disabled={invalid || failed || full} onClick={() => add(true)}>Duplicate</button>
 						<button onClick={() => edit({is_visible:!card.is_visible})}>{card.is_visible ? "Hide" : "Show"}</button>
-						<button disabled={failed} onClick={() => dialog.current?.showModal()}>Delete</button>
+						<button className="tools__delete" disabled={failed} onClick={() => dialog.current?.showModal()}>Delete</button>
 					</div>
 					<label>Title <small>{card.title.length} / 120</small>
 						<input value={card.title} maxLength={120} onChange={e => edit({title:e.target.value})} /></label>

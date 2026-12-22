@@ -16,8 +16,9 @@ export function Preview({ gift, cards, selected, close }: Props) {
 	const [sound, setSound] = useState(gift.mode!=="open-all" && gift.effects.sound === true);
 	const [target, setTarget] = useState("");
 	const [scale, setScale] = useState(1);
-	const width = desktop ? 1280 : 360;
-	const height = desktop ? 800 : 640;
+	const [expanded, setExpanded] = useState(false);
+	const width = 360;
+	const height = 640;
 	const chosen = cards.find(c => c.id === selected);
 	const current = cards.some(c => c.id === target) ? target : "";
 
@@ -34,18 +35,27 @@ export function Preview({ gift, cards, selected, close }: Props) {
 		frame.current?.contentWindow?.postMessage({ type, ...extra }, location.origin);
 	}
 
+	function dismiss() {
+		if (!expanded) return close();
+		setDesktop(false);
+		setExpanded(false);
+	}
+
 	useEffect(() => {
 		const node = panel.current!;
 		function size() {
-			if (!wide.matches) setDesktop(false);
+			if (!wide.matches) {
+				setDesktop(false);
+				setExpanded(false);
+			}
 			node.close();
-			if (wide.matches) node.show();
+			if (wide.matches && !expanded) node.show();
 			else node.showModal();
 		}
 		size();
 		wide.addEventListener("change", size);
 		return () => { wide.removeEventListener("change", size); node.close(); };
-	}, []);
+	}, [expanded]);
 
 	useEffect(() => {
 		const observer = new ResizeObserver(([entry]) => {
@@ -61,7 +71,7 @@ export function Preview({ gift, cards, selected, close }: Props) {
 			if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
 			if (event.data?.type === "unseal:preview-ready") setReady(value => value + 1);
 			if (event.data?.type === "unseal:sound") setSound(event.data.enabled === true);
-			if (event.data?.type === "unseal:close") close();
+			if (event.data?.type === "unseal:close") dismiss();
 			if (event.data?.type === "unseal:renew") {
 				const requestId=event.data.requestId;
 				readDeckMedia(gift.id).then(photos=>send("unseal:media",{requestId,media:photos.map(({id,previewUrl})=>({id,previewUrl}))}))
@@ -70,7 +80,7 @@ export function Preview({ gift, cards, selected, close }: Props) {
 		}
 		window.addEventListener("message", receive);
 		return () => window.removeEventListener("message", receive);
-	}, [close,gift.id]);
+	}, [close,gift.id,expanded]);
 
 	useEffect(() => {
 		if (!ready) return;
@@ -81,12 +91,16 @@ export function Preview({ gift, cards, selected, close }: Props) {
 		return () => clearTimeout(timeout);
 	}, [ready, gift, cards, current, sound]);
 
-	return <dialog className="preview" ref={panel} aria-label="Gift preview" onCancel={close}>
+	return <dialog className={expanded ? "preview preview--expanded" : "preview"} ref={panel}
+		aria-label="Gift preview" onCancel={event => { event.preventDefault(); dismiss(); }}>
 		<div className="preview__controls">
 			<button aria-pressed={!desktop} onClick={() => setDesktop(false)}>Mobile</button>
-			<button className="preview__desktop" aria-pressed={desktop} onClick={() => setDesktop(true)}>Desktop</button>
+			<button className="preview__desktop" aria-pressed={desktop} onClick={() => {
+				setDesktop(true);
+				setExpanded(true);
+			}}>{expanded ? "Desktop" : "Desktop · Expand preview"}</button>
 			<button onClick={() => { setTarget(""); send("unseal:restart"); }}>Restart</button>
-			<button className="preview__close" onClick={close}>Close</button>
+			<button className="preview__close" onClick={dismiss}>{expanded ? "Collapse" : "Close"}</button>
 			<select aria-label="Preview scene" value={current} onChange={e => setTarget(e.target.value)}>
 				<option value="">Envelope</option>
 				{cards.map((c,i) => <option key={c.id} value={c.id}>Card {i+1} · {cardLabel(c)}{c.is_visible ? "" : " (hidden)"}</option>)}
@@ -97,7 +111,8 @@ export function Preview({ gift, cards, selected, close }: Props) {
 		</div>
 		<div className="preview__viewport" ref={viewport}>
 			<iframe ref={frame} title="Interactive gift" src="/preview/" referrerPolicy="no-referrer"
-				style={{width, height, transform: "translate(-50%, -50%) scale(" + scale + ")"}} />
+				style={desktop ? {width:"100%", height:"100%", transform:"translate(-50%, -50%)"}
+					: {width, height, transform: "translate(-50%, -50%) scale(" + scale + ")"}} />
 		</div>
 	</dialog>;
 }

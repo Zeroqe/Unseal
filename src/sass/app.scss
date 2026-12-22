@@ -12,6 +12,8 @@ $wine: #742332;
 $line: #ded5c9;
 
 body {
+	--control-border: #97897e;
+	--panel-border: #d8cfc3;
 	margin: 0;
 	background: #fbfaf7;
 	color: #30251f;
@@ -59,6 +61,11 @@ body {
 	letter-spacing: var(--tracking-brand);
 }
 
+body :is(input:not([type="checkbox"]), select, textarea):focus {
+	border-color: $wine;
+	background: #fff;
+}
+
 .panel, .loading {
 	margin: clamp(#{rem(24)}, 6svh, #{rem(80)}) auto;
 	max-width: rem(456);
@@ -80,7 +87,7 @@ body {
 		min-width: 0;
 		min-height: rem(48);
 		padding: rem(10) rem(14);
-		border: 1px solid $line;
+		border: 1px solid var(--control-border);
 		border-radius: rem(8);
 		background: white;
 	}
@@ -94,7 +101,7 @@ body {
 		border-color: transparent;
 	}
 	button:disabled { opacity: .65; cursor: wait; }
-	.google { background: white; color: inherit; border-color: $line; }
+	.google { background: white; color: inherit; border-color: var(--control-border); }
 	.forgot { justify-self: end; font-size: rem(13); }
 	p { margin-top: rem(18); }
 	[role="alert"] { color: $wine; }
@@ -103,7 +110,7 @@ body {
 	}
 	@media (min-width: 600px) {
 		padding: rem(40);
-		border: 1px solid $line;
+		border: 1px solid var(--panel-border);
 		border-radius: rem(16);
 		background: #fffefa;
 	}
